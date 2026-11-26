@@ -33,7 +33,6 @@ Builds:
       - rm -rf .pub-cache/hosted/pub.dev/shared_preferences-2.5.6/extension/devtools/build
       - rm -rf .pub-cache/hosted/pub.dev/vm_service-15.4.0/test/test_package
     ndk: r28c
-
     build:
       - export PUB_CACHE="$PWD/.pub-cache"
       - $$flutter$$/bin/flutter build apk --release --no-pub --target-platform=android-arm --dart-define=REELBOX_TV=true
