@@ -1,0 +1,1 @@
+Adds a 32-bit ARM build for TVs that cannot install 64-bit apps.
