@@ -1,0 +1,29 @@
+# F-Droid build
+
+Use the `fdroid` branch for org.reelbox.tv. The website version is on `main`.
+This branch keeps LibVLC for Android playback. It leaves out Google Cast,
+the in-app installer, launch reporting and the remote banner feed. Catalogue,
+artwork and video still use the ReelBox service and external media hosts.
+
+## Build
+
+Use Flutter 3.47.9 (commit `c197ca5199e9ee5661e865596c9c07294dfab51c`),
+OpenJDK 17 and the Android SDK and NDK selected by that Flutter version.
+
+```sh
+flutter pub get --enforce-lockfile
+flutter build apk --release --no-pub --target-platform=android-arm --dart-define=REELBOX_TV=true
+python3 fdroid/verify_apk.py tv build/app/outputs/flutter-apk/app-release.apk
+```
+
+The APK is unsigned; F-Droid signs its own builds. The build does not need an API
+key or the website signing key. A differently signed APK cannot update a
+website installation in place.
+
+## Review
+
+- Use [org.reelbox.tv.yml](org.reelbox.tv.yml) as the draft `fdroiddata` recipe.
+- Review `TetheredNet` and `NonFreeNet`: the catalogue has a fixed endpoint
+  and points to third-party media hosts. Some media sources still use HTTP.
+- Confirm rights for the catalogue, artwork and media before submitting.
+- [LibVLC source and license notices](../third_party/libvlc/README.md).

@@ -4,7 +4,6 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'data/api_service.dart';
 import 'state/app_state.dart';
 import 'ui/catalog.dart';
-import 'ui/app_update.dart';
 import 'ui/library.dart';
 import 'ui/tv_controls.dart';
 
@@ -147,16 +146,9 @@ class _MyAppState extends State<MyApp> {
                 ),
               )
             : null,
-        home: widget.tv
-            // The phone's update feed must never be offered to the TV package.
-            ? (state.prefs.introCompleted
-                  ? const _AppShell()
-                  : const FirstRunIntroPage())
-            : LaunchUpdatePrompt(
-                child: state.prefs.introCompleted
-                    ? const _AppShell()
-                    : const FirstRunIntroPage(),
-              ),
+        home: state.prefs.introCompleted
+            ? const _AppShell()
+            : const FirstRunIntroPage(),
       ),
     ),
   );

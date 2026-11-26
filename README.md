@@ -9,4 +9,6 @@ Android TV 7.0 or later. The website APK is for 32-bit ARM. ReelBox TV installs 
 
 Source: [GPL-3.0-only](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md).
 
+[F-Droid build and submission notes](fdroid/README.md)
+
 <!-- ⌁⟦ᴅ̷ʀ̷ꜱ̷⟧⌁ -->

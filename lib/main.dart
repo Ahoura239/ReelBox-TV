@@ -29,7 +29,10 @@ void main() {
     ReelboxBootstrap(
       initialize: () async {
         // Native engine failure is recoverable too, not outside the startup guard.
-        if (!usesWindowsPlayer) MediaKit.ensureInitialized();
+        if (kIsWeb ||
+            (defaultTargetPlatform != TargetPlatform.android &&
+                !usesWindowsPlayer))
+          MediaKit.ensureInitialized();
         await state.initialize(discover: false);
         unawaited(
           state.api.initialize().catchError((Object _) {
