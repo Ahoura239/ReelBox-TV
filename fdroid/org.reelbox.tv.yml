@@ -16,7 +16,7 @@ Repo: https://github.com/Ahoura239/ReelBox-TV.git
 Builds:
   - versionName: 0.5.1
     versionCode: 14
-    commit: 598b4f93c8c094e7a0743f9e6b5d17fcd20f2140
+    commit: 02c120bd3a971f6ee287cd4066e0b5b7d5da97a8
     output: build/app/outputs/flutter-apk/app-release.apk
     srclibs:
       - flutter@c197ca5199e9ee5661e865596c9c07294dfab51c
